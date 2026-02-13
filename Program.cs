@@ -16,13 +16,14 @@ int seletor = 0;
 
 while (seletor != 4)
 {
-    Console.WriteLine("--- MENU ---");
+    Console.WriteLine("-------------- MENU --------------");
     Console.WriteLine("1 - Cadastrar veículo");
     Console.WriteLine("2 - Remover veículo");
     Console.WriteLine("3 - Listar veículos");
     Console.WriteLine("4 - Encerrar");
+    Console.WriteLine("----------------------------------");
     seletor = Convert.ToInt32(Console.ReadLine());
-    string veiculo = "inicio";
+    string veiculo;
     decimal tempoEstacionado;
 
     switch (seletor)

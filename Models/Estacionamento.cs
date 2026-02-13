@@ -22,26 +22,29 @@ namespace estacionamento.Models
         public void AdicionarVeiculo(string veiculo)
         {
             bool tamanhoValido = veiculo.Length == 8;
+            string saidaOuPlacaInvalida = "0";
             do
             {
-                if (tamanhoValido)
+                tamanhoValido = veiculo.Length == 8;
+                if (tamanhoValido && !veiculosEstacionados.Contains(veiculo))
                 {
                     veiculosEstacionados.Add(veiculo);
                     Console.WriteLine("Veículo estacionado com sucesso.");
                 }
                 else
                 {
-                    Console.WriteLine("Placa inválida.");
-                    break;
+                    Console.WriteLine("Placa inválida. Digite novamente ou 0 para sair");
+                    saidaOuPlacaInvalida = Console.ReadLine()!;
+                    veiculo = saidaOuPlacaInvalida;
                 }
             }
-            while (!tamanhoValido);
+            while (!tamanhoValido && saidaOuPlacaInvalida != "0");
 
         }
         public void RemoverVeiculo(string veiculo, decimal tempoEstacionado)
         {
             bool estaEstacionado = veiculosEstacionados.Contains(veiculo);
-            string? saida = "0";
+            string? saidaOuPlacaInvalida = "0";
             do
             {
                 estaEstacionado = veiculosEstacionados.Contains(veiculo);
@@ -56,10 +59,10 @@ namespace estacionamento.Models
                 else
                 {
                     Console.WriteLine("Veículo não está estacionado ou Placa inválida. Digite novamente ou 0 para sair");
-                    saida = Console.ReadLine();
-                    veiculo = saida!;
+                    saidaOuPlacaInvalida = Console.ReadLine();
+                    veiculo = saidaOuPlacaInvalida!;
                 }
-            } while (!estaEstacionado && saida != "0");
+            } while (!estaEstacionado && saidaOuPlacaInvalida != "0");
 
 
         }
@@ -67,17 +70,18 @@ namespace estacionamento.Models
         {
             int posicao = 1;
             Console.WriteLine("----- Veículos estacionados: -----");
-            foreach (string veiculo in veiculosEstacionados)
+            if (veiculosEstacionados.Count > 0)
             {
-                if (veiculosEstacionados.Count > 0)
+                foreach (string veiculo in veiculosEstacionados)
                 {
                     Console.WriteLine($"{posicao}- {veiculo}");
                     posicao++;
+
                 }
-                else
-                {
-                    Console.WriteLine("Não há veículos estacionados.");
-                }
+            }
+            else
+            {
+                Console.WriteLine("Não há veículos estacionados.");
             }
             Console.WriteLine("----------------------------------");
 
