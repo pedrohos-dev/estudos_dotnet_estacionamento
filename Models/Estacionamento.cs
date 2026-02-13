@@ -69,7 +69,7 @@ namespace estacionamento.Models
         {
             int posicao = 1;
             Console.WriteLine("----- Veículos estacionados: -----");
-            if (veiculosEstacionados.Count > 0)
+            if (veiculosEstacionados.Any())
             {
                 foreach (string veiculo in veiculosEstacionados)
                 {
