@@ -11,7 +11,7 @@ decimal precoPorHora = Convert.ToInt32(Console.ReadLine());
 
 
 
-Estacionamento parkOne = new Estacionamento(precoInicial, precoPorHora);
+Estacionamento parkOne = new Estacionamento(precoInicial, precoPorHora, new List<string>());
 int seletor = 0;
 
 while (seletor != 4)
@@ -29,12 +29,12 @@ while (seletor != 4)
     {
         case 1:
             Console.WriteLine("Digite a placa do veículo: ");
-            veiculo = Console.ReadLine();
+            veiculo = Console.ReadLine()!;
             parkOne.AdicionarVeiculo(veiculo);
             break;
         case 2:
             Console.WriteLine("Digite a placa do veículo que deseja fazer a retirada: ");
-            veiculo = Console.ReadLine();
+            veiculo = Console.ReadLine()!;
             Console.WriteLine("Quanto tempo ficou estacioando: ");
             tempoEstacionado = Convert.ToDecimal(Console.ReadLine());
             parkOne.RemoverVeiculo(veiculo, tempoEstacionado);

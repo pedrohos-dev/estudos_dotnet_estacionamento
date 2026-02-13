@@ -12,3 +12,4 @@ C:\Users\pedroho\Documents\.NET_studies\estacionamento\obj\Debug\net10.0\refint\
 C:\Users\pedroho\Documents\.NET_studies\estacionamento\obj\Debug\net10.0\estacionamento.pdb
 C:\Users\pedroho\Documents\.NET_studies\estacionamento\obj\Debug\net10.0\estacionamento.genruntimeconfig.cache
 C:\Users\pedroho\Documents\.NET_studies\estacionamento\obj\Debug\net10.0\ref\estacionamento.dll
+C:\Users\pedroho\Documents\.NET_studies\estacionamento\obj\Debug\net10.0\estacionamento.sourcelink.json

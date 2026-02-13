@@ -11,10 +11,11 @@ namespace estacionamento.Models
         private decimal precoPorHora { get; set; }
         List<string> veiculosEstacionados;
 
-        public Estacionamento(decimal precoInicial, decimal precoPorHora)
+        public Estacionamento(decimal precoInicial, decimal precoPorHora, List<string> veiculosEstacionados)
         {
             this.precoInicial = precoInicial;
             this.precoPorHora = precoPorHora;
+            this.veiculosEstacionados = veiculosEstacionados;
         }
 
 
@@ -31,6 +32,7 @@ namespace estacionamento.Models
                 else
                 {
                     Console.WriteLine("Placa inválida.");
+                    break;
                 }
             }
             while (!tamanhoValido);
@@ -42,9 +44,10 @@ namespace estacionamento.Models
             string? saida = "0";
             do
             {
+                estaEstacionado = veiculosEstacionados.Contains(veiculo);
                 if (estaEstacionado)
                 {
-                    
+
                     decimal precoTotal = this.precoInicial + tempoEstacionado * this.precoPorHora;
                     Console.WriteLine($"Nota Fiscal:\n Tempo = {tempoEstacionado}\n Preco Total = {precoTotal}");
                     veiculosEstacionados.Remove(veiculo);
@@ -54,6 +57,7 @@ namespace estacionamento.Models
                 {
                     Console.WriteLine("Veículo não está estacionado ou Placa inválida. Digite novamente ou 0 para sair");
                     saida = Console.ReadLine();
+                    veiculo = saida!;
                 }
             } while (!estaEstacionado && saida != "0");
 
@@ -61,10 +65,21 @@ namespace estacionamento.Models
         }
         public void ListarVeiculos()
         {
+            int posicao = 1;
+            Console.WriteLine("----- Veículos estacionados: -----");
             foreach (string veiculo in veiculosEstacionados)
             {
-                Console.WriteLine($"1- {veiculo}");
+                if (veiculosEstacionados.Count > 0)
+                {
+                    Console.WriteLine($"{posicao}- {veiculo}");
+                    posicao++;
+                }
+                else
+                {
+                    Console.WriteLine("Não há veículos estacionados.");
+                }
             }
+            Console.WriteLine("----------------------------------");
 
         }
     }
