@@ -11,7 +11,7 @@ decimal precoPorHora = Convert.ToInt32(Console.ReadLine());
 
 
 
-Estacionamento parkOne = new Estacionamento(precoInicial, precoPorHora, new List<string>());
+Estacionamento parkOne = new Estacionamento(precoInicial, precoPorHora);
 int seletor = 0;
 
 while (seletor != 4)

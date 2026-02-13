@@ -9,13 +9,12 @@ namespace estacionamento.Models
     {
         private decimal precoInicial { get; set; }
         private decimal precoPorHora { get; set; }
-        List<string> veiculosEstacionados;
+        List<string> veiculosEstacionados = new List<string>();
 
-        public Estacionamento(decimal precoInicial, decimal precoPorHora, List<string> veiculosEstacionados)
+        public Estacionamento(decimal precoInicial, decimal precoPorHora)
         {
             this.precoInicial = precoInicial;
             this.precoPorHora = precoPorHora;
-            this.veiculosEstacionados = veiculosEstacionados;
         }
 
 
